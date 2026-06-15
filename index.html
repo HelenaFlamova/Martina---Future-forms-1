@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="An interactive A1 English lesson about future forms: present simple, present continuous, will and be going to.">
+  <title>Future Forms | Helena Speaking Labs</title>
+</head>
+<body>
+<div class="hsl-martina-future">
+  <style>
+    .hsl-martina-future {
+      --red: #aa001a;
+      --cream: #f2edec;
+      --black: #171313;
+      --white: #ffffff;
+      --soft-red: rgba(170, 0, 26, .08);
+      --line: rgba(23, 19, 19, .16);
+      max-width: 1080px;
+      margin: 24px auto;
+      color: var(--black);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.6;
+    }
+    body {
+      margin: 0;
+      padding: 16px;
+      background: #f2edec;
+    }
+    .hsl-martina-future * { box-sizing: border-box; }
+    .hsl-martina-future h1,
+    .hsl-martina-future h2,
+    .hsl-martina-future h3 {
+      margin: 0 0 14px;
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.15;
+    }
+    .hsl-martina-future h1 { color: var(--red); font-size: clamp(2.2rem, 7vw, 4.7rem); }
+    .hsl-martina-future h2 { color: var(--red); font-size: clamp(1.7rem, 4vw, 2.5rem); }
+    .hsl-martina-future h3 { font-size: 1.2rem; }
+    .hsl-martina-future p { margin: 0 0 14px; }
+    .hsl-martina-future em { font-family: Georgia, "Times New Roman", serif; }
+    .hsl-martina-future .hsl-hero {
+      padding: clamp(28px, 7vw, 72px);
+      border: 1px solid rgba(170, 0, 26, .18);
+      border-radius: 24px;
+      background: var(--cream);
+    }
+    .hsl-martina-future .hsl-kicker {
+      margin-bottom: 18px;
+      color: var(--red);
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+    .hsl-martina-future .hsl-lead { max-width: 680px; font-size: 1.08rem; }
+    .hsl-martina-future .hsl-progress-wrap {
+      position: sticky;
+      z-index: 10;
+      top: 8px;
+      margin: 18px 0;
+      padding: 14px 18px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: rgba(255,255,255,.96);
+      box-shadow: 0 8px 24px rgba(23,19,19,.08);
+    }
+    .hsl-martina-future .hsl-progress-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 8px;
+      font-size: .88rem;
+      font-weight: 700;
+    }
+    .hsl-martina-future .hsl-progress {
+      height: 8px;
+      overflow: hidden;
+      border-radius: 99px;
+      background: var(--cream);
+    }
+    .hsl-martina-future .hsl-progress-bar {
+      width: 0;
+      height: 100%;
+      border-radius: inherit;
+      background: var(--red);
+      transition: width .3s ease;
+    }
+    .hsl-martina-future .hsl-section {
+      margin: 20px 0;
+      padding: clamp(24px, 5vw, 48px);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: var(--white);
+    }
+    .hsl-martina-future .hsl-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .hsl-martina-future .hsl-card {
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--cream);
+    }
+    .hsl-martina-future .hsl-rule {
+      display: inline-block;
+      margin: 4px 0 12px;
+      padding: 5px 10px;
+      border-radius: 6px;
+      background: var(--black);
+      color: var(--white);
+      font-size: .9rem;
+      font-weight: 700;
+    }
+    .hsl-martina-future .hsl-example {
+      margin-top: 10px;
+      padding-left: 14px;
+      border-left: 3px solid var(--red);
+    }
+    .hsl-martina-future .hsl-tip {
+      margin-top: 18px;
+      padding: 16px;
+      border-radius: 12px;
+      background: var(--soft-red);
+    }
+    .hsl-martina-future .hsl-question {
+      margin: 18px 0;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+    }
+    .hsl-martina-future .hsl-question > p:first-child { font-weight: 700; }
+    .hsl-martina-future .hsl-options {
+      display: grid;
+      gap: 9px;
+      margin-top: 12px;
+    }
+    .hsl-martina-future label.hsl-option {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 11px 12px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: border-color .2s, background .2s;
+    }
+    .hsl-martina-future label.hsl-option:hover { border-color: var(--red); }
+    .hsl-martina-future input[type="radio"] { margin-top: 6px; accent-color: var(--red); }
+    .hsl-martina-future label.hsl-correct { border-color: var(--red); background: var(--soft-red); }
+    .hsl-martina-future label.hsl-wrong { border-color: var(--black); text-decoration: line-through; }
+    .hsl-martina-future .hsl-feedback {
+      display: none;
+      margin-top: 12px;
+      padding: 11px 13px;
+      border-radius: 9px;
+      background: var(--cream);
+      font-size: .94rem;
+    }
+    .hsl-martina-future .hsl-feedback.is-visible { display: block; }
+    .hsl-martina-future .hsl-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+    .hsl-martina-future button {
+      min-height: 46px;
+      padding: 11px 18px;
+      border: 2px solid var(--red);
+      border-radius: 999px;
+      background: var(--red);
+      color: var(--white);
+      font: inherit;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .hsl-martina-future button:hover,
+    .hsl-martina-future button:focus-visible { background: var(--black); border-color: var(--black); }
+    .hsl-martina-future button:focus-visible,
+    .hsl-martina-future textarea:focus-visible,
+    .hsl-martina-future input:focus-visible { outline: 3px solid rgba(170,0,26,.28); outline-offset: 3px; }
+    .hsl-martina-future button:disabled { opacity: .55; cursor: default; }
+    .hsl-martina-future .hsl-secondary { background: var(--white); color: var(--red); }
+    .hsl-martina-future textarea {
+      width: 100%;
+      min-height: 150px;
+      margin-top: 12px;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      color: var(--black);
+      font: italic 1rem/1.6 Georgia, "Times New Roman", serif;
+      resize: vertical;
+    }
+    .hsl-martina-future .hsl-checklist label {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      margin: 9px 0;
+    }
+    .hsl-martina-future .hsl-checklist input { margin-top: 6px; accent-color: var(--red); }
+    .hsl-martina-future .hsl-summary {
+      display: none;
+      margin-top: 18px;
+      padding: 20px;
+      border-radius: 14px;
+      background: var(--black);
+      color: var(--white);
+    }
+    .hsl-martina-future .hsl-summary.is-visible { display: block; }
+    @media (max-width: 700px) {
+      .hsl-martina-future .hsl-grid { grid-template-columns: 1fr; }
+      .hsl-martina-future .hsl-section { padding: 22px 16px; }
+      .hsl-martina-future .hsl-progress-meta { align-items: flex-start; flex-direction: column; gap: 2px; }
+    }
+  </style>
+
+  <section class="hsl-hero">
+    <div class="hsl-kicker">Helena Speaking Labs · English A1</div>
+    <h1>What will you do?</h1>
+    <p class="hsl-lead">Today you will learn two useful ways to talk about the future: <strong>will</strong> and <strong>be going to</strong>.</p>
+  </section>
+
+  <div class="hsl-progress-wrap" aria-live="polite">
+    <div class="hsl-progress-meta">
+      <span>Lesson progress: <span class="hsl-progress-text">0%</span></span>
+      <span>Score: <span class="hsl-score">0</span> / <span class="hsl-total">12</span></span>
+    </div>
+    <div class="hsl-progress"><div class="hsl-progress-bar"></div></div>
+  </div>
+
+  <section class="hsl-section">
+    <div class="hsl-kicker">First, remember</div>
+    <h2>You already know two future forms</h2>
+    <div class="hsl-grid">
+      <div class="hsl-card">
+        <h3>Present continuous</h3>
+        <p>Use it for an arranged future plan.</p>
+        <div class="hsl-example"><em>I am meeting my friend tomorrow.</em></div>
+      </div>
+      <div class="hsl-card">
+        <h3>Present simple</h3>
+        <p>Use it for a timetable or fixed programme.</p>
+        <div class="hsl-example"><em>The train leaves at six.</em></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="hsl-section">
+    <div class="hsl-kicker">Today’s goal</div>
+    <h2>Two more ways to talk about the future</h2>
+    <div class="hsl-grid">
+      <div class="hsl-card">
+        <h3>Will</h3>
+        <span class="hsl-rule">will + verb</span>
+        <p>Use <strong>will</strong> for a decision you make now.</p>
+        <div class="hsl-example"><em>The phone is ringing. I will answer it.</em></div>
+        <p>Also use it for what you think will happen.</p>
+        <div class="hsl-example"><em>I think the weekend will be sunny.</em></div>
+      </div>
+      <div class="hsl-card">
+        <h3>Be going to</h3>
+        <span class="hsl-rule">am / is / are going to + verb</span>
+        <p>Use <strong>be going to</strong> for an intention you have before speaking.</p>
+        <div class="hsl-example"><em>I am going to cook pasta tonight.</em></div>
+        <p>Also use it when you can see evidence now.</p>
+        <div class="hsl-example"><em>Look at those clouds. It is going to rain.</em></div>
+      </div>
+    </div>
+    <div class="hsl-tip"><strong>Easy memory tip:</strong> Decide now → <strong>will</strong>. Plan before now → <strong>going to</strong>.</div>
+  </section>
+
+  <section class="hsl-section hsl-activity" data-activity="1">
+    <div class="hsl-kicker">Activity 1 of 3</div>
+    <h2>Will or going to?</h2>
+    <p>Choose the best future form for each situation.</p>
+
+    <div class="hsl-question" data-answer="will">
+      <p>1. The doorbell is ringing. “I ___ open the door.”</p>
+      <div class="hsl-options">
+        <label class="hsl-option"><input type="radio" name="a1q1" value="will"><em>will</em></label>
+        <label class="hsl-option"><input type="radio" name="a1q1" value="going"><em>am going to</em></label>
+      </div>
+      <div class="hsl-feedback">The decision happens now, so use <strong>will</strong>: <em>I will open the door.</em></div>
+    </div>
+    <div class="hsl-question" data-answer="going">
+      <p>2. I bought the ingredients yesterday. I ___ make a cake tonight.</p>
+      <div class="hsl-options">
+        <label class="hsl-option"><input type="radio" name="a1q2" value="will"><em>will</em></label>
+        <label class="hsl-option"><input type="radio" name="a1q2" value="going"><em>am going to</em></label>
+      </div>
+      <div class="hsl-feedback">This was a plan before now, so use <strong>going to</strong>: <em>I am going to make a cake tonight.</em></div>
+    </div>
+    <div class="hsl-question" data-answer="going">
+      <p>3. Look at that glass! It ___ fall.</p>
+      <div class="hsl-options">
+        <label class="hsl-option"><input type="radio" name="a1q3" value="will"><em>will</em></label>
+        <label class="hsl-option"><input type="radio" name="a1q3" value="going"><em>is going to</em></label>
+      </div>
+      <div class="hsl-feedback">You can see evidence now, so use <strong>going to</strong>: <em>It is going to fall.</em></div>
+    </div>
+    <div class="hsl-question" data-answer="will">
+      <p>4. I think people ___ live longer in the future.</p>
+      <div class="hsl-options">
+        <label class="hsl-option"><input type="radio" name="a1q4" value="will"><em>will</em></label>
+        <label class="hsl-option"><input type="radio" name="a1q4" value="going"><em>are going to</em></label>
+      </div>
+      <div class="hsl-feedback">This is a general opinion about the future, so use <strong>will</strong>: <em>People will live longer.</em></div>
+    </div>
+    <div class="hsl-actions"><button type="button" class="hsl-check">Check activity</button></div>
+  </section>
+
+  <section class="hsl-section hsl-activity" data-activity="2">
+    <div class="hsl-kicker">Activity 2 of 3</div>
+    <h2>Build the correct form</h2>
+    <p>Choose the complete, correct sentence.</p>
+
+    <div class="hsl-question" data-answer="b">
+      <p>1. A plan for Saturday:</p>
+      <div class="hsl-options">
+        <label class="hsl-option"><input type="radio" name="a2q1" value="a"><em>I going to visit my sister.</em></label>
+        <label class="hsl-option"><input type="radio" name="a2q1" value="b"><em>I am going to visit my sister.</em></label>
+        <label class="hsl-option"><input type="radio" name="a2q1" value="c"><em>I am going visit my sister.</em></label>
+      </div>
+      <div class="hsl-feedback">After <strong>I</strong>, use <strong>am going to + verb</strong>: <em>I am going to visit my sister.</em></div>
+    </div>
+    <div class="hsl-question" data-answer="c">
+      <p>2. A decision now:</p>
+      <div class="hsl-options">
+        <label class="hsl-option"><input type="radio" name="a2q2" value="a"><em>I will to help you.</em></label>
+        <label class="hsl-option"><input type="radio" name="a2q2" value="b"><em>I will helping you.</em></label>
+        <label class="hsl-option"><input type="radio" name="a2q2" value="c"><em>I will help you.</em></label>
+      </div>
+      <div class="hsl-feedback">After <strong>will</strong>, use the basic verb without <strong>to</strong>: <em>I will help you.</em></div>
+    </div>
+    <div class="hsl-question" data-answer="a">
+      <p>3. A plan for two people:</p>
+      <div class="hsl-options">
+        <label class="hsl-option"><input type="radio" name="a2q3" value="a"><em>They are going to travel by train.</em></label>
+        <label class="hsl-option"><input type="radio" name="a2q3" value="b"><em>They is going to travel by train.</em></label>
+        <label class="hsl-option"><input type="radio" name="a2q3" value="c"><em>They are going travel by train.</em></label>
+      </div>
+      <div class="hsl-feedback">After <strong>they</strong>, use <strong>are going to + verb</strong>: <em>They are going to travel by train.</em></div>
+    </div>
+    <div class="hsl-question" data-answer="b">
+      <p>4. A negative prediction:</p>
+      <div class="hsl-options">
+        <label class="hsl-option"><input type="radio" name="a2q4" value="a"><em>It will no be difficult.</em></label>
+        <label class="hsl-option"><input type="radio" name="a2q4" value="b"><em>It will not be difficult.</em></label>
+        <label class="hsl-option"><input type="radio" name="a2q4" value="c"><em>It not will be difficult.</em></label>
+      </div>
+      <div class="hsl-feedback">Put <strong>not</strong> after <strong>will</strong>: <em>It will not be difficult.</em> You can also say <em>It won’t be difficult.</em></div>
+    </div>
+    <div class="hsl-actions"><button type="button" class="hsl-check">Check activity</button></div>
+  </section>
+
+  <section class="hsl-section hsl-activity" data-activity="3">
+    <div class="hsl-kicker">Activity 3 of 3</div>
+    <h2>Four future forms</h2>
+    <p>Choose the best form: timetable, arrangement, intention, or decision now.</p>
+
+    <div class="hsl-question" data-answer="simple">
+      <p>1. According to the timetable, the lesson ___ at 9:00 tomorrow.</p>
+      <div class="hsl-options">
+        <label class="hsl-option"><input type="radio" name="a3q1" value="simple"><em>starts</em></label>
+        <label class="hsl-option"><input type="radio" name="a3q1" value="continuous"><em>is starting</em></label>
+        <label class="hsl-option"><input type="radio" name="a3q1" value="will"><em>will start</em></label>
+      </div>
+      <div class="hsl-feedback">A timetable uses the present simple: <em>The lesson starts at 9:00.</em></div>
+    </div>
+    <div class="hsl-question" data-answer="continuous">
+      <p>2. I have an arrangement with a friend. We ___ for coffee tomorrow.</p>
+      <div class="hsl-options">
+        <label class="hsl-option"><input type="radio" name="a3q2" value="simple"><em>meet</em></label>
+        <label class="hsl-option"><input type="radio" name="a3q2" value="continuous"><em>are meeting</em></label>
+        <label class="hsl-option"><input type="radio" name="a3q2" value="will"><em>will meet</em></label>
+      </div>
+      <div class="hsl-feedback">A personal arrangement uses the present continuous: <em>We are meeting for coffee tomorrow.</em></div>
+    </div>
+    <div class="hsl-question" data-answer="going">
+      <p>3. I decided yesterday. I ___ learn ten new words this week.</p>
+      <div class="hsl-options">
+        <label class="hsl-option"><input type="radio" name="a3q3" value="continuous"><em>am learning</em></label>
+        <label class="hsl-option"><input type="radio" name="a3q3" value="going"><em>am going to</em></label>
+        <label class="hsl-option"><input type="radio" name="a3q3" value="will"><em>will</em></label>
+      </div>
+      <div class="hsl-feedback">The intention existed before speaking, so use <strong>going to</strong>: <em>I am going to learn ten new words.</em></div>
+    </div>
+    <div class="hsl-question" data-answer="will">
+      <p>4. “This bag is heavy.” “I ___ carry it for you.”</p>
+      <div class="hsl-options">
+        <label class="hsl-option"><input type="radio" name="a3q4" value="simple"><em>carry</em></label>
+        <label class="hsl-option"><input type="radio" name="a3q4" value="going"><em>am going to</em></label>
+        <label class="hsl-option"><input type="radio" name="a3q4" value="will"><em>will</em></label>
+      </div>
+      <div class="hsl-feedback">This is an offer and a decision now, so use <strong>will</strong>: <em>I will carry it for you.</em></div>
+    </div>
+    <div class="hsl-actions"><button type="button" class="hsl-check">Check activity</button></div>
+  </section>
+
+  <section class="hsl-section">
+    <div class="hsl-kicker">Final task</div>
+    <h2>My future: speak or write</h2>
+    <p>Make four simple sentences. You can say them aloud or write them below.</p>
+    <div class="hsl-card">
+      <p><strong>1.</strong> One plan with <strong>going to</strong></p>
+      <p><strong>2.</strong> One decision with <strong>will</strong></p>
+      <p><strong>3.</strong> One arrangement with the present continuous</p>
+      <p><strong>4.</strong> One timetable sentence with the present simple</p>
+      <div class="hsl-example"><em>I am going to read tonight. I will make tea now. I am meeting a friend on Friday. The film starts at eight.</em></div>
+    </div>
+    <textarea aria-label="Write your future sentences" placeholder="Write your four sentences here..."></textarea>
+    <div class="hsl-checklist">
+      <h3>My checklist</h3>
+      <label><input type="checkbox"><span>I used <em>will + verb</em>.</span></label>
+      <label><input type="checkbox"><span>I used <em>am / is / are going to + verb</em>.</span></label>
+      <label><input type="checkbox"><span>I made four future sentences.</span></label>
+    </div>
+    <div class="hsl-actions">
+      <button type="button" class="hsl-finish">Finish lesson</button>
+      <button type="button" class="hsl-reset hsl-secondary">Start again</button>
+    </div>
+    <div class="hsl-summary" aria-live="polite"></div>
+  </section>
+
+  <script>
+    (function () {
+      var root = document.currentScript.closest('.hsl-martina-future');
+      if (!root) return;
+      var activities = Array.prototype.slice.call(root.querySelectorAll('.hsl-activity'));
+      var total = root.querySelectorAll('.hsl-question').length;
+      var scores = {};
+      var finished = false;
+      root.querySelector('.hsl-total').textContent = total;
+
+      function updateProgress() {
+        var completed = Object.keys(scores).length + (finished ? 1 : 0);
+        var percent = Math.round((completed / (activities.length + 1)) * 100);
+        var score = Object.keys(scores).reduce(function (sum, key) { return sum + scores[key]; }, 0);
+        root.querySelector('.hsl-progress-text').textContent = percent + '%';
+        root.querySelector('.hsl-progress-bar').style.width = percent + '%';
+        root.querySelector('.hsl-score').textContent = score;
+      }
+
+      activities.forEach(function (activity) {
+        activity.querySelector('.hsl-check').addEventListener('click', function (event) {
+          var questions = Array.prototype.slice.call(activity.querySelectorAll('.hsl-question'));
+          var activityScore = 0;
+          questions.forEach(function (question) {
+            var answer = question.getAttribute('data-answer');
+            var selected = question.querySelector('input:checked');
+            var labels = Array.prototype.slice.call(question.querySelectorAll('.hsl-option'));
+            labels.forEach(function (label) {
+              label.classList.remove('hsl-correct', 'hsl-wrong');
+              var input = label.querySelector('input');
+              if (input.value === answer) label.classList.add('hsl-correct');
+              if (selected && input === selected && input.value !== answer) label.classList.add('hsl-wrong');
+            });
+            if (selected && selected.value === answer) activityScore += 1;
+            question.querySelector('.hsl-feedback').classList.add('is-visible');
+          });
+          scores[activity.getAttribute('data-activity')] = activityScore;
+          event.currentTarget.textContent = 'Checked: ' + activityScore + ' / ' + questions.length;
+          updateProgress();
+        });
+      });
+
+      root.querySelector('.hsl-finish').addEventListener('click', function () {
+        finished = true;
+        var score = Object.keys(scores).reduce(function (sum, key) { return sum + scores[key]; }, 0);
+        var summary = root.querySelector('.hsl-summary');
+        summary.innerHTML = '<strong>Well done!</strong><br>You completed the lesson. Your activity score is ' + score + ' / ' + total + '. Remember: decide now → <em>will</em>; plan before now → <em>going to</em>.';
+        summary.classList.add('is-visible');
+        updateProgress();
+      });
+
+      root.querySelector('.hsl-reset').addEventListener('click', function () {
+        root.querySelectorAll('input').forEach(function (input) { input.checked = false; });
+        root.querySelector('textarea').value = '';
+        root.querySelectorAll('.hsl-option').forEach(function (label) { label.classList.remove('hsl-correct', 'hsl-wrong'); });
+        root.querySelectorAll('.hsl-feedback').forEach(function (item) { item.classList.remove('is-visible'); });
+        root.querySelectorAll('.hsl-check').forEach(function (button) { button.textContent = 'Check activity'; });
+        root.querySelector('.hsl-summary').classList.remove('is-visible');
+        scores = {};
+        finished = false;
+        updateProgress();
+        root.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }());
+  </script>
+</div>
+</body>
+</html>
